@@ -1,0 +1,17 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+.BankExam{
+  display: flex;
+  height: 50vh;
+  padding:10px 10px ;
+  margin-left: 10px;
+  overflow-y: hidden;
+  overflow-x: auto;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 20px;
+  
+  
+}

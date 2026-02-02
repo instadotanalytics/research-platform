@@ -1,0 +1,54 @@
+.faqcontainer {
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+  width: 1200px;
+}
+.faqcontainer h2 {
+    color: #017d68;
+    margin-left: 10px;
+}
+
+.faqitem {
+  width: 600px;           /* full box ki width */
+  margin: 10px auto;      /* center align */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 15px;
+  background: #ffffff;
+  transition: background 0.3s ease;
+  color: #09433a;
+}
+
+.faqitem:hover {
+  background: #f1f1f1b0;
+}
+
+.faqquestion {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  width: 100%;             /* box ki poori width le */
+  max-width: 700px;        /* restrict width */
+  margin: auto;
+}
+
+.faqanswer {
+  margin-top: 10px;
+  color: #555;
+  width: 100%;             /* box ke andar fit */
+  max-width: 700px;        /* restrict width */
+  margin: 10px auto 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.active {
+  border-color: #00ceac34;
+}
+@media (max-width:781px) {
+  .faqcontainer {
+    width: 100%;
+  }
+}

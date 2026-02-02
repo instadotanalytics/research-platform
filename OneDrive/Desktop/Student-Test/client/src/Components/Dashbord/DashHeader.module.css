@@ -1,0 +1,116 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+.dashheader {
+    width: 100%;
+    height:100px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom:2px solid rgba(126, 126, 126, 0.486) ;
+}
+.logoimg {
+    width: 80px;
+    height: 80px;
+    
+}
+.logoimg img {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    margin-left: 20px;
+}
+.profile {
+    display: flex;
+    gap: 20px;
+    border-left: #009f85 2px solid;
+    padding: 0 20px;
+    
+}
+.profile .adminname {
+    color: red;
+}
+
+.adminname h4 {
+    color: #009f85;
+}
+.adminimg {
+    width: 70px;
+    height: 70px;
+    margin-right: 20px;
+   
+
+    
+}
+.adminimg img {
+    border-radius: 50%;
+    border: #009f85 2px solid ;
+    
+}
+.adminname h2 {
+    font-size: 20px;
+}
+
+.adminname h4{
+    color: rgb(71, 71, 71);
+}
+
+/* --------------------
+   📱 Responsive
+-------------------- */
+
+/* Tablet (max 992px) */
+@media (max-width: 992px) {
+  .dashheader {
+    height: auto;
+    padding: 10px;
+  }
+
+  .profile {
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .adminname h2 {
+    font-size: 18px;
+  }
+  .adminname h4 {
+    font-size: 12px;
+  }
+  .adminimg {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .dashheader {
+    height: 80px;
+    padding: 0 10px;
+  }
+
+  .logoimg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .adminimg {
+    width: 45px;
+    height: 45px;
+  }
+
+  .adminname h2 {
+    font-size: 16px;
+  }
+  .adminname h4 {
+    font-size: 11px;
+  }
+
+  .profile {
+    gap: 10px;
+    padding: 0 10px;
+  }
+}

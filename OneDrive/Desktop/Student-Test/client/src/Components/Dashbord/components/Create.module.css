@@ -1,0 +1,151 @@
+.container {
+  width: 100%;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+}
+
+.heading {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+/* Table Styling */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.table th,
+.table td {
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.table th {
+  background: #fff5f2;
+  color: orangered;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.table td {
+  color: #444;
+  background: #fafafa;
+  font-size: 13px;
+  font-weight: 100;
+}
+
+.table tr:nth-child(even) td {
+  background: #fff;
+}
+
+/* Action links */
+.action {
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.action:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+/* Generate New Passcode Section */
+.newPass {
+  margin-top: 20px;
+}
+
+.newPass h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.btn {
+  background: orangered;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s;
+  margin-bottom: 20px;
+}
+
+.btn:hover {
+  background: orange;
+}
+
+/* Card Default Hidden */
+.cardContainer {
+  display: none;
+}
+
+/* Tablet + Mobile */
+@media (max-width: 1024px) {
+  .table {
+    display: none;
+  }
+  .cardContainer {
+    display: grid;
+    grid-template-columns: 1fr;   /* default 1 column */
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .card {
+    width: 90%;
+    max-width: 400px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.255);
+    margin: 0 auto; /* center me rakho */
+  }
+  .card p {
+    margin: 5px 0;
+    color: #464646;
+    font-weight: 100;
+    font-size: 12px;
+  }
+  .card p strong {
+    color: orangered;
+    margin-right: 10px; /* name aur data ke beech thoda space */
+  }
+  .action {
+    color: #fff;
+    border: 1px solid #007bff;
+    padding: 5px 12px;
+    font-size: 12px;
+    background-color: #007bff;
+    border-radius: 3px;
+    margin-right: 10px;
+  }
+  .actiond {
+    color: #fff;
+    border: 1px solid #ff0000;
+    padding: 5px 12px;
+    font-size: 12px;
+    background-color: #ff0000;
+    border-radius: 3px;
+  }
+}
+
+/* Tablet view → 2 cards ek row me */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .cardContainer {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    justify-items: center;
+  }
+}

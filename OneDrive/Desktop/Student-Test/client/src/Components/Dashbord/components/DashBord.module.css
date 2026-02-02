@@ -1,0 +1,284 @@
+/* -------------------
+   General Reset
+------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* -------------------
+   Container
+------------------- */
+.container {
+  display: flex;
+  min-height: 87vh;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10px;
+  position: relative;
+  overflow-x: hidden; /* ✅ sidebar slide issue fix */
+}
+
+/* -------------------
+   Sidebar
+------------------- */
+.sidebar {
+  width: 280px;
+  background: #f8f9fa;
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  height: 100%;
+  position: relative; /* ✅ default relative (desktop) */
+  transition: left 0.3s ease;
+  z-index: 100;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px;
+}
+
+.menuItem {
+  padding: 10px;
+  cursor: pointer;
+  color: #009f85;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.menuItem:hover {
+  background-color: #e0f3f1;
+}
+
+.active {
+  background: #009f85;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* -------------------
+   Content Area
+------------------- */
+.content {
+  flex: 1;
+  padding: 20px;
+  color: #2f2f2f;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* -------------------
+   Dashboard Layout
+------------------- */
+.dashboardLayout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+/* -------------------
+   Left List
+------------------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  font-size: 20px;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #393838;
+}
+
+.linkValue {
+  color: rgb(0, 132, 255);
+  font-size: 20px;
+  margin-left: 15px;
+  border-bottom: 2px solid #00a6ff;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.linkValue:hover {
+  color: #0077cc;
+}
+
+/* -------------------
+   Right Profile Box
+------------------- */
+.profileBox {
+  width: 450px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.profileImg {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 5px;
+}
+
+.profileName {
+  font-size: 18px;
+  font-weight: bold;
+  color: #009f85;
+  margin-top: 10px;
+}
+
+.profileRole {
+  font-size: 14px;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* -------------------
+   Menu & Close Icons
+------------------- */
+.menuIcon {
+  display: none;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #009f85;
+  z-index: 1001;
+}
+
+/* -------------------
+   Responsive Rules
+------------------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 200px;
+    padding: 15px;
+  }
+
+  .menuItem {
+    font-size: 16px;
+    padding: 8px;
+  }
+
+  .list {
+    font-size: 18px;
+    gap: 20px;
+  }
+
+  .linkValue {
+    font-size: 16px;
+  }
+
+  .profileBox {
+    width: 300px;
+    padding: 15px;
+  }
+
+  .profileImg {
+    max-width: 300px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+
+  /* Sidebar hidden by default */
+  .sidebar {
+    position: absolute;   /* ✅ absolute instead of fixed */
+    top: 50px;            /* adjust header/menu icon height */
+    left: -100%;
+    width: 220px;
+    height: auto;
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    background: #f8f9fa;
+    transition: left 0.3s ease;
+    font-size: 14px;
+    z-index: 1000;
+  }
+
+  .sidebarOpen {
+    left: 0;
+  }
+
+  /* Menu icon visible */
+  .menuIcon {
+    display: block;
+    top: 10px;
+    left: 15px;
+    font-size: 22px;
+    color: #4c4c4c;
+    
+    
+  }
+
+  /* Content adjustments */
+  .content {
+    margin-top: 50px;
+    padding: 15px;
+    font-size: 14px;
+    align-items: flex-start;
+  }
+
+  .dashboardLayout {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .list {
+    font-size: 14px;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .menuItem {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .profileBox {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px;
+  }
+
+  .profileImg {
+    width: 100%;
+    height: auto;
+  }
+
+  .heading {
+    font-size: 20px;
+  }
+
+  .linkValue {
+    font-size: 16px;
+    margin-left: 10px;
+  }
+}

@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*{
+    margin: 0px 4px;
+    padding: 0%;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600; /* SemiBold */
+    max-width: 100%;
+
+}
+
+
+/* Tablet and below */
+@media (max-width: 781px) {
+  .layout{
+    max-width: 100%;   /* pura width le */
+    padding: 10px;     /* chhoti screen me kam padding */
+  }
+}

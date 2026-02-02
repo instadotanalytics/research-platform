@@ -1,0 +1,180 @@
+/* Footer Main */
+.footer {
+  background: #009f85;
+  color: #fff;
+  padding: 50px 20px;
+  width: 100%;
+  height: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Brand Section */
+.brand {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+}
+
+.brand h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.brand p {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+/* Social Icons */
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.socials a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: #fff;
+  color: #009f85;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.socials a:hover {
+  background-color: #00a176f8;
+  color: #fff;
+  transform: scale(1.2);
+  border: #fff 1px solid;
+}
+
+/* Links & Contact */
+.links,
+.contact {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+}
+
+.links h3,
+.contact h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.links ul li {
+  margin: 8px 0;
+}
+
+.links ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+}
+
+.links ul li a:hover {
+  transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+  -moz-transform: scale(1.2);
+  -o-transform: scale(1.2);
+  color: #03ffbc;
+}
+
+.contact p {
+  margin: 8px 0;
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact p:hover {
+  color: #05f9b8;
+}
+
+/* Footer Bottom */
+.bottom {
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #fffefec0;
+  text-align: center;
+}
+/* Tablet / Mobile */
+@media (max-width: 781px) {
+  .container {
+    display: flex;
+    flex-direction: row;  /* vertical stack */
+    gap: 25px;               /* sections ke beech gap */
+    align-items: center;     /* center horizontally */
+    text-align: center;      /* text center */
+  }
+
+  .brand,
+  .links,
+  .contact {
+    font-size: 12px;             /* flex remove */
+    width: 100%;             /* full width */
+    min-width: auto; 
+    flex-direction: column;        /* unset min-width */
+  }
+  .brand h2 {
+    font-size: 19px;
+  }
+  .brand p {
+    font-size: 12px;
+  }
+  .socials {
+    justify-content: center;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .socials links ul li a {
+    font-size: 12px;
+  }
+  .links h3 {
+    font-size: 19px;
+  }
+}
+
+/* Very small screens <480px */
+@media (max-width: 680px) {
+  .footer {
+    padding: 30px 15px;
+    height: auto;
+  }
+
+  .links ul li {
+    margin: 6px 0;  /* thoda gap kam */
+  }
+
+  .bottom {
+    font-size: 13px;
+  }
+}

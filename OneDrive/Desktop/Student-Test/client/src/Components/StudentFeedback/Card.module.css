@@ -1,0 +1,80 @@
+.maincontainercard {
+  flex: 0 0 80%; /* Desktop me card 80% width */
+  max-width: 340px; /* optional, card max size */
+  height: 170px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  gap: 20px;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+/* agar aap multiple cards container me rakh rahe ho */
+.cardsContainer {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.maincontainercard {
+  scroll-snap-align: start;
+}
+
+/* Card image & content */
+.cardImage {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardName {
+  font-size: 18px;
+  font-weight: 600;
+  color: #007662;
+  margin-bottom: 6px;
+}
+
+.cardDesc {
+  font-size: 13px;
+  color: #707070;
+  /* font-size: 13px; */
+  font-weight: 500;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Mobile & Tablet */
+@media (max-width: 768px) {
+  .maincontainercard {
+    flex: 0 0 90%; /* Mobile me card full width almost */
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .maincontainercard {
+    flex: 0 0 95%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cardImage {
+    margin-bottom: 10px;
+  }
+
+  .cardContent {
+    align-items: center;
+  }
+}

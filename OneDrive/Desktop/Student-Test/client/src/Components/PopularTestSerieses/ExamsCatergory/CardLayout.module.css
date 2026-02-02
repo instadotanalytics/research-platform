@@ -1,0 +1,93 @@
+.cardlayout {
+    width: 280px;
+    min-height: 270px;   /* 👈 fix minimum height so all cards look equal */
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease-in-out;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* 👈 content top & bottom distribute */
+}
+
+.cardlayout:hover {
+    box-shadow: 5px 5px 15px rgba(141, 141, 141, 0.445);
+}
+
+/* Image box (fixed height) */
+.cardImage {
+    width: 100%;
+    height: 150px;        /* 👈 same height for all images */
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+    background-color: #d6f5ec; /* 👈 light green placeholder */
+}
+
+/* Agar image na ho to bhi space bani rahe */
+.cardImage:empty {
+    background-color: #baffeb;
+}
+
+/* Content */
+.cardContent {
+    flex: 1;  
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* 👈 ensure button + pera bottom me hi rahe */
+}
+
+.cardTitle {
+    font-size: 20px;
+    color: #006654;
+    margin-bottom: 8px;
+    margin: auto;
+}
+
+.cardDesc {
+    font-size: 14px;
+    margin: auto;
+    text-align: center;
+    color: #444;
+    margin-bottom: 12px;
+    flex-grow: 1;  /* 👈 description expand kare taki sab cards equal dikhe */
+}
+
+/* Button */
+.cardBtn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to top, #03896e, #329482);
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+    margin-top: auto; /* 👈 button ko bottom push karne ke liye */
+}
+
+.cardBtn:hover {
+    background: linear-gradient(to top, #00977b, #00a383);
+}
+
+/* Pera + Button container */
+.perabutton {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    text-align: center;
+    padding: 8px 10px;
+    color: #7b7b7b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+@media (max-width:781px) {
+    .cardlayout {
+        width: 95%;
+        margin: 0%;
+        padding: 0%;
+    }
+}

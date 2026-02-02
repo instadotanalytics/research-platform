@@ -1,0 +1,125 @@
+.container {
+  padding: 20px;
+  font-size: 20px;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Desktop Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  color: orangered;
+  font-size: 16px;
+  text-align: center;
+}
+
+.table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  color: #454545;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.viewBtn,
+.approveBtn {
+  margin-right: 8px;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.viewBtn {
+  background-color: #3498db;
+  color: white;
+}
+
+.approveBtn {
+  background-color: #2ecc71;
+  color: white;
+}
+
+/* Mobile / Tablet Cards */
+.cardContainer {
+  display: none; /* default hidden */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;              /* gap kam kar diya */
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.card {
+  border-radius: 8px;
+  padding: 10px 16px;     /* padding kam */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px; 
+  column-gap: 20px;     /* pehle 300px tha */
+}
+
+.cardRow {
+  display: flex;
+  column-gap: 10px;     /* spacing thoda kam */
+}
+
+.cardLabel {
+  font-weight: 600;
+  color: orangered;
+  font-size: 14px;
+}
+
+.cardValue {
+  font-weight: 400;
+  color: #454545;
+  font-size: 12px;
+}
+
+.cardBtn {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.viewBtn,
+.approveBtn {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.cardContainer {
+  display: none;
+}
+
+/* Tablet / Mobile Media Queries */
+@media screen and (max-width: 1024px) {
+  .table {
+    display: none; /* hide table */
+
+  }
+  .cardContainer {
+    display: grid; /* show cards */
+  }
+  
+
+/* Small screens: 1 card per row */
+@media screen and (max-width: 600px) {
+  .card {
+    min-height: 240px;  /* aur bhi chhota kiya */
+  }
+}
+}
