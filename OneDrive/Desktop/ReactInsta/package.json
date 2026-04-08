@@ -1,4 +1,11 @@
 {
+  "name": "fullstack-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm install --prefix Frontend && npm run build --prefix Frontend",
+    "start": "node Backend/server.js"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
@@ -6,7 +13,6 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",
-    "jsonwebtoken": "^9.0.3",
-    "react-icons": "^5.5.0"
+    "jsonwebtoken": "^9.0.3"
   }
 }
