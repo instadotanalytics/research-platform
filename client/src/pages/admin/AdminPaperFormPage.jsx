@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Eye, Plus, Save, Trash2, X } from 'lucide-react';
-import api, { getErrorMessage } from '../../services/api';
+import api, { buildApiUrl, getErrorMessage } from '../../services/api';
 import RichTextEditor from '../../components/common/RichTextEditor';
 import ImageUploadField from '../../components/common/ImageUploadField';
 import AdminActionButton from '../../components/admin/AdminActionButton';
@@ -538,7 +538,7 @@ const AdminPaperFormPage = () => {
             />
             {form.pdfUrl && id && (
               <a
-                href={`${import.meta.env.VITE_API_BASE_URL || '/api'}/admin/papers/${id}/pdf`}
+                href={buildApiUrl(`/admin/papers/${id}/pdf`)}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs text-[#256FA3] font-semibold hover:underline mt-1 inline-block"

@@ -1,3 +1,5 @@
+import { BACKEND_ORIGIN } from '../services/api';
+
 export const formatDate = (dateStr, options = {}) => {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
@@ -48,8 +50,7 @@ export const truncateText = (text = '', maxLen = 180) => {
 export const resolveAssetUrl = (url = '') => {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  const backendOrigin = import.meta.env.VITE_BACKEND_ORIGIN || '';
-  return `${backendOrigin}${url.startsWith('/') ? '' : '/'}${url}`;
+  return `${BACKEND_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
 export const optimizeCloudinaryUrl = (url = '', { width = 900 } = {}) => {

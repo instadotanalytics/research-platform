@@ -9,13 +9,19 @@ const signToken = (id) =>
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
 
-const cookieOptions = () => ({
-  httpOnly: true,
-  sameSite: 'lax',
-  secure: process.env.NODE_ENV === 'production',
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-  path: '/',
-});
+const isCrossSiteProduction = () =>
+  process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
+
+const cookieOptions = () => {
+  const crossSiteProd = isCrossSiteProduction();
+  return {
+    httpOnly: true,
+    sameSite: crossSiteProd ? 'none' : 'lax',
+    secure: crossSiteProd,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: '/',
+  };
+};
 
 exports.login = async (req, res, next) => {
   try {
@@ -60,6 +66,7 @@ exports.login = async (req, res, next) => {
     res.json({
       success: true,
       data: {
+        token,
         admin: {
           id: admin._id,
           name: admin.name,
@@ -78,10 +85,11 @@ exports.login = async (req, res, next) => {
 };
 
 exports.logout = async (req, res) => {
+  const crossSiteProd = isCrossSiteProduction();
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: crossSiteProd ? 'none' : 'lax',
+    secure: crossSiteProd,
     path: '/',
   });
   res.json({ success: true, message: 'Signed out successfully.' });
@@ -128,6 +136,7 @@ exports.updateProfile = async (req, res, next) => {
     res.json({
       success: true,
       data: {
+        token,
         admin: {
           id: admin._id,
           name: admin.name,

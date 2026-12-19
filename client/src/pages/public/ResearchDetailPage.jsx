@@ -20,7 +20,7 @@ import {
   Type,
   User,
 } from 'lucide-react';
-import api from '../../services/api';
+import api, { API_BASE, buildApiUrl } from '../../services/api';
 import SeoHead from '../../components/seo/SeoHead';
 import PaperCard from '../../components/research/PaperCard';
 import SmartImage from '../../components/common/SmartImage';
@@ -78,9 +78,8 @@ const ResearchDetailPage = () => {
 
   const handleDownloadPdf = () => {
     if (!paper) return;
-    const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
     setPaper((prev) => (prev ? { ...prev, downloadsCount: (prev.downloadsCount || 0) + 1 } : prev));
-    window.open(`${apiBase}/public/papers/${paper._id}/pdf?download=1`, '_blank', 'noopener,noreferrer');
+    window.open(buildApiUrl(`/public/papers/${paper._id}/pdf?download=1`), '_blank', 'noopener,noreferrer');
   };
 
   const getCitationText = () => {
@@ -145,8 +144,8 @@ const ResearchDetailPage = () => {
     );
   }
 
-  const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
-  const pdfAbsoluteUrl = `${apiBase}/public/papers/${paper._id}/pdf`;
+  const apiBase = API_BASE;
+  const pdfAbsoluteUrl = buildApiUrl(`/public/papers/${paper._id}/pdf`);
   const saved = isSaved(paper._id);
   const plainTextLength = stripHtml(`${paper.abstract || ''} ${paper.fullDescription || ''}`)
     .split(/\s+/)

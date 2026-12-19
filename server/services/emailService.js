@@ -54,8 +54,17 @@ const wrapAcademicTemplate = (title, bodyHtml) => `
   </div>
 `;
 
+const getSiteUrl = () =>
+  (
+    process.env.SITE_URL ||
+    process.env.CLIENT_URL ||
+    (process.env.NODE_ENV === 'production' || process.env.RENDER
+      ? 'https://research-platform-hn36.onrender.com'
+      : 'http://localhost:5173')
+  ).replace(/\/+$/, '');
+
 const sendSubmissionConfirmation = async (submission) => {
-  const siteUrl = process.env.SITE_URL || 'http://localhost:5173';
+  const siteUrl = getSiteUrl();
   const html = wrapAcademicTemplate(
     'Manuscript Submission Received',
     `
@@ -104,7 +113,7 @@ const sendAdminNewSubmissionAlert = async (submission) => {
 };
 
 const sendSubmissionStatusEmail = async (submission, newStatus, feedback = '') => {
-  const siteUrl = process.env.SITE_URL || 'http://localhost:5173';
+  const siteUrl = getSiteUrl();
   const titles = {
     'Revision Required': 'Editorial Decision: Revision Required',
     Accepted: 'Editorial Decision: Manuscript Accepted',
@@ -131,7 +140,7 @@ const sendSubmissionStatusEmail = async (submission, newStatus, feedback = '') =
 };
 
 const sendPaperPublishedEmail = async ({ email, authorName, paper }) => {
-  const siteUrl = process.env.SITE_URL || 'http://localhost:5173';
+  const siteUrl = getSiteUrl();
   const paperUrl = `${siteUrl}/research/${paper.slug}`;
   const html = wrapAcademicTemplate(
     'Your Research Paper Is Now Published',

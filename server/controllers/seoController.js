@@ -11,10 +11,20 @@ const escapeXml = (str = '') =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
+const resolvePublicBaseUrl = (settings) => {
+  const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
+  const configured = settings?.seo?.canonicalBaseUrl || '';
+  if (isProd) {
+    const cleanSetting = configured && !configured.includes('localhost') && !configured.includes('127.0.0.1') ? configured : '';
+    return (process.env.SITE_URL || cleanSetting || 'https://research-platform-hn36.onrender.com').replace(/\/+$/, '');
+  }
+  return (configured || process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+};
+
 exports.getSitemapXml = async (req, res, next) => {
   try {
     const settings = await WebsiteSettings.findOne({ key: 'primary' }).lean();
-    const baseUrl = (settings?.seo?.canonicalBaseUrl || process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+    const baseUrl = resolvePublicBaseUrl(settings);
 
     const [papers, blogs, journals] = await Promise.all([
       ResearchPaper.find({ status: 'published' }).select('slug updatedAt publicationDate').lean(),
@@ -93,7 +103,7 @@ ${urls.join('\n')}
 exports.getRobotsTxt = async (req, res, next) => {
   try {
     const settings = await WebsiteSettings.findOne({ key: 'primary' }).lean();
-    const baseUrl = (settings?.seo?.canonicalBaseUrl || process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+    const baseUrl = resolvePublicBaseUrl(settings);
     const txt = `User-agent: *
 Allow: /
 Disallow: /admin/

@@ -14,7 +14,7 @@ import {
   Trash2,
   User,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../../services/api';
+import api, { buildApiUrl, getErrorMessage } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
 import { useToast } from '../../context/ToastContext';
 import AdminActionButton from '../../components/admin/AdminActionButton';
@@ -195,10 +195,13 @@ const AdminLiveChatPage = () => {
   const embedUrl = `https://embed.tawk.to/${chatSettings.propertyId || TAWK_PROPERTY_ID}/${
     chatSettings.widgetId || TAWK_WIDGET_ID
   }`;
-  const webhookUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/api/public/live-chat/webhook`
-      : '/api/public/live-chat/webhook';
+  const webhookUrl = buildApiUrl('/public/live-chat/webhook');
+  const fullWebhookUrl =
+    webhookUrl.startsWith('http://') || webhookUrl.startsWith('https://')
+      ? webhookUrl
+      : typeof window !== 'undefined'
+      ? `${window.location.origin}${webhookUrl}`
+      : webhookUrl;
 
   return (
     <div className="space-y-6">
@@ -750,13 +753,13 @@ const AdminLiveChatPage = () => {
                 <span className="text-xs font-semibold text-[#17191D]">Server Webhook URL (Optional Cloud Sync)</span>
                 <button
                   type="button"
-                  onClick={() => copyValue(webhookUrl, 'Webhook URL')}
+                  onClick={() => copyValue(fullWebhookUrl, 'Webhook URL')}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFFFF] text-[11px] font-medium text-[#17191D] hover:bg-[#EEEDE9]"
                 >
                   <Copy className="w-3 h-3" /> Copy
                 </button>
               </div>
-              <p className="text-[11px] font-mono text-[#555555] break-all">{webhookUrl}</p>
+              <p className="text-[11px] font-mono text-[#555555] break-all">{fullWebhookUrl}</p>
             </div>
           </div>
 

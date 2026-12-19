@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark, BookmarkCheck, Calendar, Download, Eye, FileText, User, ArrowUpRight } from 'lucide-react';
+import { buildApiUrl } from '../../services/api';
 import Tilt3DCard from '../ui/Tilt3DCard';
 import SmartImage from '../common/SmartImage';
 import { useReadingList } from '../../context/ReadingListContext';
@@ -22,8 +23,7 @@ const PaperCard = ({ paper, compact = false }) => {
   };
 
   const handleDownload = () => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
-    window.open(`${apiBase}/public/papers/${paper._id}/pdf?download=1`, '_blank', 'noopener,noreferrer');
+    window.open(buildApiUrl(`/public/papers/${paper._id}/pdf?download=1`), '_blank', 'noopener,noreferrer');
   };
 
   return (

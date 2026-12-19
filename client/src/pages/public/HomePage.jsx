@@ -28,7 +28,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../../services/api';
+import api, { API_BASE, getErrorMessage } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import PaperCard from '../../components/research/PaperCard';
 import SeoHead from '../../components/seo/SeoHead';
@@ -188,7 +188,7 @@ const HomePage = () => {
   const leadBlog = latestBlogs[0] || null;
   const sideBlogs = latestBlogs.slice(1, 3);
 
-  const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
+  const apiBase = API_BASE;
 
   const orgSchema = {
     '@context': 'https://schema.org',

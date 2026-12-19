@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../../services/api';
+import api, { buildApiUrl, getErrorMessage } from '../../services/api';
 import { formatDate, htmlToPlainText } from '../../utils/format';
 import { useToast } from '../../context/ToastContext';
 import AdminActionButton from '../../components/admin/AdminActionButton';
@@ -278,7 +278,7 @@ const AdminSubmissionsPage = () => {
                         {
                           label: 'Open Submitted PDF',
                           icon: FileText,
-                          href: `${import.meta.env.VITE_API_BASE_URL || '/api'}/admin/submissions/${sub._id}/pdf`,
+                          href: buildApiUrl(`/admin/submissions/${sub._id}/pdf`),
                         },
                         sub.status === 'Accepted' && !sub.publishedPaper
                           ? {
@@ -354,7 +354,7 @@ const AdminSubmissionsPage = () => {
                   <FileText className="w-3.5 h-3.5" /> {showInlinePdf ? 'Hide Inline PDF' : 'Preview PDF Inline'}
                 </button>
                 <a
-                  href={`${import.meta.env.VITE_API_BASE_URL || '/api'}/admin/submissions/${activeSub._id}/pdf`}
+                  href={buildApiUrl(`/admin/submissions/${activeSub._id}/pdf`)}
                   target="_blank"
                   rel="noreferrer"
                   className="px-3.5 py-1.5 rounded-full bg-white/85 text-[#17191D] font-semibold inline-flex items-center gap-1.5"
@@ -396,7 +396,7 @@ const AdminSubmissionsPage = () => {
             {showInlinePdf && (
               <div className="rounded-2xl overflow-hidden shadow-editorial-sm">
                 <iframe
-                  src={`${import.meta.env.VITE_API_BASE_URL || '/api'}/admin/submissions/${activeSub._id}/pdf`}
+                  src={buildApiUrl(`/admin/submissions/${activeSub._id}/pdf`)}
                   title={activeSub.title}
                   className="w-full h-[460px] bg-white"
                 />

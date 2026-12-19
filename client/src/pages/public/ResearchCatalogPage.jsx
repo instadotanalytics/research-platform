@@ -13,7 +13,7 @@ import {
   Tag,
   X,
 } from 'lucide-react';
-import api from '../../services/api';
+import api, { API_BASE } from '../../services/api';
 import PaperCard from '../../components/research/PaperCard';
 import SeoHead from '../../components/seo/SeoHead';
 import GlassPageHeader from '../../components/common/GlassPageHeader';
@@ -447,7 +447,7 @@ const ResearchCatalogPage = () => {
           <div className="space-y-3">
             {papers.map((paper) => {
               const saved = isSaved(paper._id);
-              const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
+              const apiBase = API_BASE;
               return (
                 <div
                   key={paper._id}

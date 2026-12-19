@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import api from '../services/api';
+import api, { setAuthToken } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -13,6 +13,7 @@ export const AuthProvider = ({ children }) => {
       setAdmin(res.data.data.admin);
     } catch {
       setAdmin(null);
+      setAuthToken('');
     } finally {
       setAuthLoading(false);
     }
@@ -24,6 +25,9 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const res = await api.post('/admin/auth/login', { email, password });
+    if (res.data.data?.token) {
+      setAuthToken(res.data.data.token);
+    }
     setAdmin(res.data.data.admin);
     return res.data.data.admin;
   };
@@ -32,6 +36,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await api.post('/admin/auth/logout');
     } finally {
+      setAuthToken('');
       setAdmin(null);
     }
   };

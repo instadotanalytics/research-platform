@@ -10,7 +10,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../../services/api';
+import api, { buildApiUrl, getErrorMessage } from '../../services/api';
 import { formatDate } from '../../utils/format';
 import { useToast } from '../../context/ToastContext';
 import ActionMenu from '../../components/admin/ActionMenu';
@@ -193,7 +193,7 @@ const AdminPapersPage = ({ publishedOnly = false }) => {
                         {
                           label: 'Open PDF',
                           icon: FileText,
-                          href: `${import.meta.env.VITE_API_BASE_URL || '/api'}/admin/papers/${p._id}/pdf`,
+                          href: buildApiUrl(`/admin/papers/${p._id}/pdf`),
                         },
                         {
                           label: 'Edit Paper',
