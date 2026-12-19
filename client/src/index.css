@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    color: #17191D;
+    background-color: #F7F6F3;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.75;
+    color: #17191D;
+    background-color: #F7F6F3;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    color: #17191D;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 500;
+    color: #17191D;
+  }
+
+  p {
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  button, nav a {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  .editorial-canvas {
+    background-color: #F7F6F3;
+  }
+
+  .editorial-band {
+    background-color: #EEEDE9;
+  }
+
+  .surface-card {
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 36px -16px rgba(23, 25, 29, 0.08), 0 2px 10px -4px rgba(23, 25, 29, 0.04);
+  }
+
+  .surface-card-soft {
+    background-color: #EEEDE9;
+    box-shadow: 0 8px 24px -14px rgba(23, 25, 29, 0.06);
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 32px -14px rgba(23, 25, 29, 0.09);
+  }
+
+  .glass-surface {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 34px -16px rgba(23, 25, 29, 0.08);
+  }
+
+  .glass-surface-strong {
+    background-color: #FFFFFF;
+    box-shadow: 0 18px 46px -18px rgba(23, 25, 29, 0.1);
+  }
+
+  .glass-surface-subtle {
+    background-color: #EEEDE9;
+    box-shadow: 0 6px 20px -12px rgba(23, 25, 29, 0.06);
+  }
+
+  .glass-input {
+    background-color: #FFFFFF;
+    box-shadow: inset 0 0 0 1px #DCDDDF, 0 2px 8px rgba(23, 25, 29, 0.03);
+    border: none;
+    outline: none;
+    color: #17191D;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .glass-input:focus {
+    background-color: #FFFFFF;
+    box-shadow: inset 0 0 0 1.5px #256FA3, 0 6px 18px -8px rgba(37, 111, 163, 0.35);
+  }
+
+  /* Primary Accent Button (#256FA3) with Crisp White Text & Dark Hover */
+  .btn-accent {
+    background-color: #256FA3;
+    color: #FFFFFF;
+    font-weight: 500;
+    box-shadow: 0 10px 24px -10px rgba(37, 111, 163, 0.55);
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .btn-accent svg {
+    color: currentColor;
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background-color: #17191D;
+    color: #FFFFFF;
+    transform: translateY(-1.5px);
+    box-shadow: 0 14px 30px -10px rgba(23, 25, 29, 0.45);
+  }
+
+  .btn-charcoal {
+    background-color: #17191D;
+    color: #FFFFFF;
+    font-weight: 500;
+    box-shadow: 0 10px 24px -12px rgba(23, 25, 29, 0.4);
+    transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .btn-charcoal:hover:not(:disabled) {
+    background-color: #256FA3;
+    color: #FFFFFF;
+    transform: translateY(-1.5px);
+  }
+
+  .btn-surface {
+    background-color: #FFFFFF;
+    color: #17191D;
+    font-weight: 500;
+    box-shadow: 0 6px 18px -8px rgba(23, 25, 29, 0.1), inset 0 0 0 1px #DCDDDF;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .btn-surface:hover:not(:disabled) {
+    background-color: #17191D;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -10px rgba(23, 25, 29, 0.35);
+    transform: translateY(-1.5px);
+  }
+
+  .btn-surface:hover:not(:disabled) svg {
+    color: #FFFFFF;
+  }
+}
+
+/* Three-dot button loading pulse */
+@keyframes dotBounce {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1.1); }
+}
+
+.loading-dots span {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: dotBounce 1.2s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.24s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.12s; }
+.loading-dots span:nth-child(3) { animation-delay: 0s; }
+
+/* Rich text editor placeholder */
+[contenteditable][data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: #777777;
+  pointer-events: none;
+  display: block;
+}
+
+/* Academic prose styling with generous readable line spacing */
+.academic-prose {
+  color: #17191D;
+  line-height: 1.82;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.academic-prose h1,
+.academic-prose h2,
+.academic-prose h3,
+.academic-prose h4 {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #17191D;
+  font-weight: 600;
+  margin-top: 1.6em;
+  margin-bottom: 0.65em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.academic-prose h2 { font-size: 1.5rem; }
+.academic-prose h3 { font-size: 1.22rem; }
+
+.academic-prose p {
+  margin-bottom: 1.15rem;
+  font-weight: 400;
+  line-height: 1.82;
+}
+
+.academic-prose p:last-child { margin-bottom: 0; }
+
+.academic-prose ul,
+.academic-prose ol {
+  margin: 0.85rem 0 1.25rem 1.45rem;
+}
+
+.academic-prose ul { list-style-type: disc; }
+.academic-prose ol { list-style-type: decimal; }
+.academic-prose li { margin-bottom: 0.5rem; line-height: 1.75; }
+
+.academic-prose blockquote {
+  background-color: #EEEDE9;
+  border-left: 3px solid #256FA3;
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.4rem;
+  margin: 1.4rem 0;
+  font-style: italic;
+  color: #17191D;
+}
+
+.academic-prose a {
+  color: #256FA3;
+  text-decoration: underline;
+  text-decoration-color: #256FA3;
+  text-underline-offset: 3px;
+}
+
+.academic-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4rem 0;
+  font-size: 0.92rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.academic-prose th,
+.academic-prose td {
+  padding: 0.75rem 0.95rem;
+  text-align: left;
+  background-color: #FFFFFF;
+}
+
+.academic-prose th {
+  background-color: #EEEDE9;
+  color: #17191D;
+  font-weight: 600;
+}
+
+@layer utilities {
+  .font-serif,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
